@@ -1,0 +1,245 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.game-container {
+  width: 1000px;
+  margin: 20px auto;
+}
+.game-info {
+  display: flex;
+}
+.game-name {
+  flex: 1;
+}
+.category {
+  flex: 1;
+  text-align: right;
+}
+.category span {
+  text-transform: capitalize;
+  color: #ce9c9c;
+  font-weight: bold;
+}
+hr {
+  border: 1px solid #eee;
+}
+.row {
+  display: flex;
+}
+.row .hangman {
+  padding: 20px;
+  height: 342px;
+  flex: 1;
+  background-color: #f8f8f8;
+}
+.row .hangman.wrong-1 .drow {
+  display: block;
+}
+.row .hangman.wrong-2 .stand {
+  display: block;
+}
+.row .hangman.wrong-3 .hang {
+  display: block;
+}
+.row .hangman.wrong-4 .rope {
+  display: block;
+}
+.row .hangman.wrong-5 .head {
+  display: block;
+}
+.row .hangman.wrong-6 .body {
+  display: block;
+}
+.row .hangman.wrong-7 .hands {
+  display: block;
+}
+.row .hangman.wrong-8 .legs {
+  display: block;
+}
+.row .drow {
+  width: 60px;
+  border-bottom: 4px solid #222;
+  height: 320px;
+  position: relative;
+  margin: auto;
+  display: none;
+}
+.row .drow .stand {
+  width: 4px;
+  background-color: #222;
+  height: 100%;
+  position: absolute;
+  left: 30px;
+  display: none;
+}
+.row .hang {
+  height: 4px;
+  background-color: #222;
+  width: 120px;
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  display: none;
+}
+.row .hang::before {
+  content: "";
+  width: 4px;
+  background-color: #222;
+  top: 0px;
+  left: 120px;
+  position: absolute;
+  height: 40px;
+}
+.row .rope {
+  width: 70px;
+  height: 70px;
+  position: absolute;
+  border-radius: 50%;
+  border: 4px dashed #222;
+  top: 56px;
+  left: 118px;
+  display: none;
+}
+.row .man .head {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  border-radius: 50%;
+  border: 4px solid #222;
+  top: 65px;
+  left: 128px;
+  display: none;
+}
+.row .body {
+  height: 110px;
+  width: 4px;
+  background-color: #222;
+  position: absolute;
+  left: 150px;
+  top: 115px;
+  display: none;
+}
+.row .hands::before {
+  transform: rotate(-45deg);
+  left: 132px;
+}
+.row .hands::before,
+.row .hands::after {
+  content: "";
+  position: absolute;
+  background-color: #222;
+  width: 4px;
+  height: 50px;
+  top: 120px;
+}
+.row .hands::after {
+  left: 168px;
+  transform: rotate(45deg);
+}
+.row .hands {
+  display: none;
+}
+.row .legs::before,
+.row .legs::after {
+  content: "";
+  position: absolute;
+  background-color: #222;
+  width: 4px;
+  height: 50px;
+  top: 215px;
+}
+
+.row .legs::before {
+  transform: rotate(-135deg);
+  left: 132px;
+}
+.row .legs::after {
+  left: 168px;
+  transform: rotate(135deg);
+}
+.row .legs {
+  display: none;
+}
+
+.letters {
+  flex: 1;
+  text-align: center;
+
+  padding: 15px;
+}
+.letters.finished {
+  pointer-events: none;
+}
+.letters .letter-box {
+  margin-right: 10px;
+  width: 55px;
+  height: 55px;
+  color: #fff;
+  font-size: 24px;
+  line-height: 55px;
+  text-transform: uppercase;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: inline-block;
+  background-color: rgb(5, 71, 49);
+}
+.letters .letter-box.clicked {
+  background-color: #959595;
+  pointer-events: none;
+}
+.letters-guess {
+  margin: 10px auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  min-height: 104px;
+  background-color: #f8f8f8;
+}
+.letters-guess span {
+  height: 60px;
+  margin-right: 10px;
+  width: 60px;
+  font-size: 24px;
+  line-height: 60px;
+  border-bottom: 3px solid #222;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  background-color: #fdfdfd;
+  transition: 0.3s;
+}
+.letters-guess span.has-space {
+  background: none;
+  border-bottom: none;
+  position: relative;
+}
+.letters-guess span.has-space::before {
+  content: "";
+  position: absolute;
+  width: 30px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #222;
+  height: 3px;
+}
+.popup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.end-text {
+  font-size: 25px;
+  margin: 40px 20px 0 0;
+  color: red;
+}
+.right-word {
+  font-size: 25px;
+  margin: 40px 0 0;
+  color: green;
+  font-weight: bold;
+}
